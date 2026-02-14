@@ -1,0 +1,88 @@
+import React, { useState, useEffect } from "react";
+
+function ValentineSurprise() {
+  const [showMessage, setShowMessage] = useState(false);
+  const [text, setText] = useState("Welcome 💖");
+
+  useEffect(() => {
+    const timer1 = setTimeout(() => {
+      setText("Happy Valentine's Day ❤️");
+    }, 2000);
+
+    const timer2 = setTimeout(() => {
+      setText("This Surprise is for You...");
+    }, 4000);
+
+    const timer3 = setTimeout(() => {
+      setShowMessage(true);
+    }, 6000);
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
+  }, []);
+
+  const funnyRomanticMessages = [
+    "Anusuya 😍 You are my WiFi... I feel lost without you 😂❤️",
+    "Are you React? Because my heart re-renders when I see you 💘",
+    "You stole my heart... but I’ll allow it 😜💕",
+    "Life without you = 404 Error 😅❤️",
+    "I love you more than coding... (okay maybe equal 😉)"
+  ];
+
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (showMessage) {
+      const interval = setInterval(() => {
+        setIndex((prev) => (prev + 1) % funnyRomanticMessages.length);
+      }, 3000);
+
+      return () => clearInterval(interval);
+    }
+  }, [showMessage]);
+
+  return (
+    <div style={styles.container}>
+      <h1 style={styles.title}>{text}</h1>
+
+      {showMessage && (
+        <>
+          <h2 style={styles.name}>💖 Anusuya 💖</h2>
+          <p style={styles.message}>{funnyRomanticMessages[index]}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    height: "100vh",
+    background: "linear-gradient(to right, #ff758c, #ff7eb3)",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    color: "white",
+    textAlign: "center",
+    fontFamily: "cursive",
+  },
+  title: {
+    fontSize: "40px",
+    animation: "fadeIn 2s ease-in-out",
+  },
+  name: {
+    fontSize: "36px",
+    marginTop: "20px",
+  },
+  message: {
+    fontSize: "24px",
+    marginTop: "20px",
+    maxWidth: "600px",
+  },
+};
+
+export default ValentineSurprise;
